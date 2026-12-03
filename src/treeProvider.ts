@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { THEME_PRESETS } from './presets';
+import { getPresetLabel, THEME_PRESETS } from './presets';
 import { ProfileManager } from './profileManager';
 import { ThemePreset, ThemeProfile } from './types';
 
@@ -100,7 +100,7 @@ export class SimpleSignalThemeTreeProvider implements vscode.TreeDataProvider<Tr
     if (element.contextValue === 'category_presets') {
       return THEME_PRESETS.map((preset) => {
         const node = new TreeItemNode(
-          preset.name,
+          getPresetLabel(preset),
           vscode.TreeItemCollapsibleState.None,
           'preset_item',
           new vscode.ThemeIcon('symbol-color', new vscode.ThemeColor('charts.blue')),

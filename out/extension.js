@@ -65,7 +65,7 @@ async function activate(context) {
     // 2. Load Preset via QuickPick
     const applyPresetCmd = vscode.commands.registerCommand('simpletheme.applyPreset', async () => {
         const items = presets_1.THEME_PRESETS.map((p) => ({
-            label: p.name,
+            label: (0, presets_1.getPresetLabel)(p),
             description: `${p.type.toUpperCase()} • Accent: ${p.accentColor}`,
             detail: p.description,
             preset: p,

@@ -1763,7 +1763,7 @@ class ThemeStudioWebview {
             return `
             <div class="preset-card" data-preset-id="${preset.id}" data-preset-type="${preset.type}" data-preset-name="${preset.name.toLowerCase()} ${preset.description.toLowerCase()}">
               <div class="preset-header">
-                <span class="preset-title">${preset.name}</span>
+                <span class="preset-title">${preset.icon ? `<span class="preset-icon" aria-hidden="true">${preset.icon}</span> ` : ''}${preset.name}</span>
                 <span class="color-category-badge">${preset.type.toUpperCase()}</span>
               </div>
               <div class="color-desc">${preset.description}</div>
@@ -2532,7 +2532,7 @@ class ThemeStudioWebview {
           } else if (filter === 'pastel') {
             matchesFilter = pId.startsWith('pastel-') || pName.includes('sakura') || pName.includes('cotton') || pName.includes('peach') || pName.includes('lavender') || pName.includes('mint') || pName.includes('vanilla') || pName.includes('catppuccin') || pName.includes('ghost') || pName.includes('clean');
           } else if (filter === 'creative') {
-            matchesFilter = pName.includes('gameboy') || pName.includes('lego') || pName.includes('wave') || pName.includes('halloween') || pName.includes('bauhaus') || pName.includes('python') || pName.includes('rust') || pName.includes('arcade');
+            matchesFilter = pId.startsWith('retro-') || pName.includes('gameboy') || pName.includes('lego') || pName.includes('wave') || pName.includes('halloween') || pName.includes('bauhaus') || pName.includes('python') || pName.includes('rust') || pName.includes('arcade');
           } else if (filter === 'animals') {
             matchesFilter = pName.includes('panther') || pName.includes('chameleon') || pName.includes('tiger') || pName.includes('fox') || pName.includes('orca') || pName.includes('catppuccin') || pName.includes('jellyfish') || pName.includes('poison dart') || pName.includes('peacock') || pName.includes('firefly') || pName.includes('animal') || pName.includes('wildlife');
           }

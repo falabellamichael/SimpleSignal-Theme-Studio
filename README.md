@@ -47,6 +47,14 @@ Open **SimpleTheme → Presets → Atlas (10)** to browse and apply the collecti
 
 Each preset defines all 84 Studio UI roles and 10 syntax roles. Atlas checks also cover syntax on selected and current lines, fenced chat code, input hints, focus rings, and popup and chat borders.
 
+## Retro PC Presets
+
+Open **SimpleTheme → Presets → Creative & Retro**, or run **SimpleTheme: Load Theme Preset…** and search by name.
+
+- **MS-DOS** — black canvas, silver prompt text, and bright DOS console colors for syntax.
+- **Windows 95** — silver controls, a navy title bar, and teal desktop accents.
+- **Windows XP** — Luna blue title bar, a light task pane, and a green Start-button accent.
+
 ## 🚀 Quick Start
 
 1. Open the Command Palette (**`Ctrl + Shift + P`**) and run:
@@ -56,6 +64,25 @@ Each preset defines all 84 Studio UI roles and 10 syntax roles. Atlas checks als
 2. Or click the **`🎨 SimpleTheme`** icon in your VS Code Activity Bar.
 3. Pick a preset or tweak any UI & Syntax colors to your liking.
 4. Click **`✨ Apply to VS Code`** to immediately transform your workspace!
+
+---
+
+## 🧩 Companion App Ports
+
+All 103 curated presets can also be built and installed for desktop mail and office suites:
+
+- **Thunderbird (`SignalThemes-Thunderbird`)**:
+  ```powershell
+  python SignalThemes-Thunderbird/cli.py --build-only
+  python SignalThemes-Thunderbird/cli.py --install
+  python SignalThemes-Thunderbird/cli.py --verify
+  ```
+- **LibreOffice (`SignalThemes-LibreOffice`)**:
+  ```powershell
+  python SignalThemes-LibreOffice/cli.py --build-only
+  python SignalThemes-LibreOffice/cli.py --install
+  python SignalThemes-LibreOffice/cli.py --verify
+  ```
 
 ---
 

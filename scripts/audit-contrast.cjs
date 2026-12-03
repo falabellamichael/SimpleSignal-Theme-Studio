@@ -70,10 +70,11 @@ const MUTED = [
   ['panelTitle.inactiveForeground','panel.background'],
 ];
 // Status/activity/title bars paint icons with their own foregrounds.
-const ICONS = ['sideBar.background','editor.background','panel.background','editorWidget.background',
-  'editorHoverWidget.background','editorSuggestWidget.background','input.background','tab.inactiveBackground',
-  'editorGroupHeader.tabsBackground','chat.requestBackground','textCodeBlock.background','terminal.background'];
-// Checkerboards keep a black editor/terminal/tabs half; global icons, links and
+const ICONS = ['sideBar.background','sideBarSectionHeader.background','editor.background','panel.background','editorWidget.background',
+  'editorHoverWidget.background','editorSuggestWidget.background','input.background','tab.activeBackground','tab.inactiveBackground','tab.hoverBackground',
+  'editorGroupHeader.tabsBackground','chat.requestBackground','textCodeBlock.background','terminal.background','activityBar.background'];
+const RETRO_DARK_TITLEBAR_IDS = new Set(['retro-windows-95','retro-windows-xp']);
+// Checkerboards keep a black editor/terminal/tabs half; global links and
 // muted chrome text belong to the light half (mirrors repairPresetContrast).
 const CHECKER = new Set(['white-tuxedo','skeleton-valley']);
 const DARKHALF = new Set(['editor.background','terminal.background','textCodeBlock.background','editorGroupHeader.tabsBackground','tab.inactiveBackground']);
@@ -84,7 +85,6 @@ for (const p of presets.THEME_PRESETS) {
   const c = p.colors; const cb = CHECKER.has(p.id);
   const test = (f, b, min, kind) => {
     if (cb && (f==='textLink.foreground'||f==='textLink.activeForeground') && (b==='editor.background'||b==='textCodeBlock.background')) return;
-    if (cb && f==='icon.foreground' && DARKHALF.has(b)) return;
     if (cb && (f==='descriptionForeground'||f==='disabledForeground') && DARKHALF.has(b)) return;
     const r = ratio(c[f], c[b], c['editor.background']);
     checked++;
@@ -93,6 +93,7 @@ for (const p of presets.THEME_PRESETS) {
   for (const [f,b] of CORE) test(f,b,4.5,'core');
   for (const [f,b] of MUTED) test(f,b,3,'muted');
   for (const b of ICONS) test('icon.foreground',b,3,'icon');
+  if (!RETRO_DARK_TITLEBAR_IDS.has(p.id)) test('icon.foreground','titleBar.activeBackground',3,'icon');
   for (const rule of p.tokenColors) {
     const scopes = Array.isArray(rule.scope)?rule.scope:[rule.scope];
     const min = scopes.some(s=>String(s).includes('comment'))?3:4.5;

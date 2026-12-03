@@ -851,7 +851,36 @@ assert.deepEqual(Object.fromEntries(atlasPresets.map(({ id, type }) => [id, type
   'atlas-salar-de-uyuni': 'light',
   'atlas-great-barrier-reef': 'light',
 }, 'Atlas must ship all ten locations with their intended light or dark base');
-assert.equal(presets.THEME_PRESETS.length, 100, 'The bundled Studio preset catalog must remain complete');
+const retroPresets = presets.THEME_PRESETS.filter((preset) => preset.id.startsWith('retro-'));
+assert.deepEqual(retroPresets.map(({ id, name, type }) => [id, name, type]), [
+  ['retro-ms-dos', 'MS-DOS', 'dark'],
+  ['retro-windows-95', 'Windows 95', 'light'],
+  ['retro-windows-xp', 'Windows XP', 'light'],
+], 'Retro must ship all three operating-system palettes with their intended base theme');
+assert.equal(presets.THEME_PRESETS.length, 103, 'The bundled Studio preset catalog must remain complete');
+
+const [msDos, windows95, windowsXp] = retroPresets;
+assert.equal(msDos.colors['terminal.background'], '#000000', 'MS-DOS must keep a black command prompt');
+assert.equal(msDos.colors['terminal.foreground'], '#c0c0c0', 'MS-DOS must keep the classic silver prompt text');
+assert.equal(windows95.colors['sideBar.background'], '#c0c0c0', 'Windows 95 must keep the classic silver chrome');
+assert.equal(windows95.colors['titleBar.activeBackground'], '#000080', 'Windows 95 must keep the classic navy title bar');
+assert.equal(windowsXp.colors['titleBar.activeBackground'], '#245edb', 'Windows XP must keep the Luna blue title bar');
+assert.equal(windowsXp.colors['badge.background'], '#397a29', 'Windows XP must keep the Luna green accent');
+for (const { name, colors, tokenColors } of retroPresets) {
+  const canvas = colors['editor.background'];
+  for (const bg of ['editor.background', 'panel.background', 'chat.requestBackground', 'sideBar.background']) {
+    for (const fg of ['foreground', 'descriptionForeground', 'textLink.foreground']) {
+      const ratio = contrastRatio(colors[fg], colors[bg], canvas);
+      assert.ok(ratio >= 4.5, `${name} ${fg} on ${bg}: ${ratio.toFixed(2)}:1`);
+    }
+  }
+  for (const { scope, settings } of tokenColors) {
+    for (const bg of ['editor.background', 'editor.lineHighlightBackground', 'editor.selectionBackground', 'textCodeBlock.background']) {
+      const ratio = contrastRatio(settings.foreground, colors[bg], canvas);
+      assert.ok(ratio >= 4.5, `${name} ${scope[0]} on ${bg}: ${ratio.toFixed(2)}:1`);
+    }
+  }
+}
 assert.equal(new Set(atlasPresets.map(({ colors }) => colors['editor.background'])).size, atlasPresets.length,
   'Each Atlas preset must have its own editor palette');
 
@@ -909,7 +938,8 @@ assert.equal(whiteTuxedo.colors['textCodeBlock.background'], '#000000', 'White T
 assert.equal(whiteTuxedo.colors['editor.foreground'], '#ffffff', 'White Tuxedo default editor and code text must remain white');
 assert.equal(whiteTuxedo.colors['textPreformat.foreground'], '#000000', 'White Tuxedo inline code must stay readable on the light chat surfaces');
 assert.equal(whiteTuxedo.colors['panel.background'], '#ffffff', 'White Tuxedo agent chat and panel text must land on the light half of the checkerboard');
-assert.equal(whiteTuxedo.colors['icon.foreground'], '#000000', 'White Tuxedo toolbar icons must stay visible on the light chrome');
+assert.ok(contrastRatio(whiteTuxedo.colors['icon.foreground'], whiteTuxedo.colors['sideBar.background']) >= 3, 'White Tuxedo toolbar icons must stay visible on the light chrome');
+assert.ok(contrastRatio(whiteTuxedo.colors['icon.foreground'], whiteTuxedo.colors['editor.background']) >= 3, 'White Tuxedo icons must stay visible on the dark canvas half');
 for (const [foreground, background, label] of [
   ['foreground', 'sideBar.background', 'global webview text'],
   ['descriptionForeground', 'sideBar.background', 'muted webview text'],
@@ -1283,13 +1313,16 @@ const catalogMutedPairs = [
 ];
 const catalogIconSurfaces = [
   'sideBar.background',
+  'sideBarSectionHeader.background',
   'editor.background',
   'panel.background',
   'editorWidget.background',
   'editorHoverWidget.background',
   'editorSuggestWidget.background',
   'input.background',
+  'tab.activeBackground',
   'tab.inactiveBackground',
+  'tab.hoverBackground',
   'editorGroupHeader.tabsBackground',
   'chat.requestBackground',
   'textCodeBlock.background',
@@ -1311,7 +1344,6 @@ for (const preset of presets.THEME_PRESETS) {
     assert.ok(ratio >= 3, `${preset.name} muted ${foreground} on ${background} must stay legible; received ${ratio.toFixed(2)}:1`);
   }
   for (const background of catalogIconSurfaces) {
-    if (checkerboard && catalogDarkHalf.has(background)) continue;
     const ratio = contrastRatio(preset.colors['icon.foreground'], preset.colors[background], preset.colors['editor.background']);
     assert.ok(ratio >= 3, `${preset.name} icons on ${background} must stay visible; received ${ratio.toFixed(2)}:1`);
   }
@@ -1463,7 +1495,18 @@ try {
   assert.match(atlasButton ?? '', /^<button\b[^>]*aria-pressed="false"/, 'Atlas must be a keyboard-accessible category');
   assert.match(allButton ?? '', /^<button\b[^>]*aria-pressed="true"/, 'All must be an accessible way to clear the Atlas category');
   assert.match(html, /Atlas \(10\)/, 'The Atlas category must advertise all ten presets');
-  const presetPills = [allButton, atlasButton].map((tag) => createFakeElement({
+  const iconPresets = [...retroPresets, ...atlasPresets];
+  for (const { icon, name } of iconPresets) {
+    assert.match(icon ?? '', /^\p{Extended_Pictographic}/u, `${name} must have a collection icon`);
+    assert.equal(presets.getPresetLabel({ icon, name }), `${icon} ${name}`);
+    assert.ok(html.includes(`<span class="preset-title"><span class="preset-icon" aria-hidden="true">${icon}</span> ${name}</span>`),
+      `${name} must render its icon without adding it to the accessible name`);
+  }
+  assert.equal(new Set(iconPresets.map(({ icon }) => icon)).size, iconPresets.length,
+    'Atlas and Retro presets should have distinct icons');
+  const creativeButton = findTagByAttribute(html, 'data-preset-filter', 'creative');
+  assert.match(creativeButton ?? '', /^<button\b[^>]*aria-pressed="false"/, 'Creative & Retro must be keyboard-accessible');
+  const presetPills = [allButton, atlasButton, creativeButton].map((tag) => createFakeElement({
     'data-preset-filter': readAttribute(tag, 'data-preset-filter'),
     'aria-pressed': readAttribute(tag, 'aria-pressed'),
   }));
@@ -1492,6 +1535,15 @@ try {
   presetSearch.value = '';
   presetPills[0].dispatch('click');
   assert.equal(visiblePresetIds().length, presets.THEME_PRESETS.length, 'Clearing Atlas must restore the full preset grid');
+  presetPills[2].dispatch('click');
+  assert.equal(presetPills[2].getAttribute('aria-pressed'), 'true', 'Creative & Retro must announce its selected state');
+  assert.deepEqual(visiblePresetIds().filter((id) => id.startsWith('retro-')), retroPresets.map(({ id }) => id).sort());
+  presetSearch.value = 'Windows';
+  presetSearch.dispatch('input');
+  assert.deepEqual(visiblePresetIds(), ['retro-windows-95', 'retro-windows-xp']);
+  presetSearch.value = 'msdos';
+  presetSearch.dispatch('input');
+  assert.deepEqual(visiblePresetIds(), ['retro-ms-dos'], 'Unhyphenated MS-DOS search must find the preset');
 
   assert.ok(html.includes('Foundations'), 'Generated Theme Studio must render UI sections');
   assert.ok(html.includes('Mixed'), 'Generated Theme Studio must explain mixed linked colors');

@@ -5,7 +5,10 @@
   "colors": {
     "foreground": "#f8fafc",
     "descriptionForeground": "#64748b",
+    "icon.foreground": "#e2e8f0",
     "focusBorder": "#38bdf8",
+    "list.activeSelectionIconForeground": "#ffffff",
+    "quickInputList.focusIconForeground": "#ffffff",
     "editor.background": "#000000",
     "editor.foreground": "#f8fafc",
     "editorLineNumber.foreground": "#4f5f75",

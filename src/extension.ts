@@ -4,7 +4,7 @@ import { ProfileManager } from './profileManager';
 import { ThemeStudioWebview } from './themeStudioWebview';
 import { SimpleSignalThemeTreeProvider } from './treeProvider';
 import { ThemeExporter } from './themeExporter';
-import { THEME_PRESETS } from './presets';
+import { getPresetLabel, THEME_PRESETS } from './presets';
 import { ThemePreset, ThemeProfile } from './types';
 
 export async function activate(context: vscode.ExtensionContext) {
@@ -34,7 +34,7 @@ export async function activate(context: vscode.ExtensionContext) {
   // 2. Load Preset via QuickPick
   const applyPresetCmd = vscode.commands.registerCommand('simpletheme.applyPreset', async () => {
     const items = THEME_PRESETS.map((p) => ({
-      label: p.name,
+      label: getPresetLabel(p),
       description: `${p.type.toUpperCase()} • Accent: ${p.accentColor}`,
       detail: p.description,
       preset: p,

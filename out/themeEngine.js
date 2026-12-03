@@ -657,7 +657,7 @@ class ThemeEngine {
         await this.applyTokenColors({ [syntaxId]: color });
     }
     static async applyPreset(preset) {
-        await this.applyTheme(preset.colors, preset.tokenColors, preset.name, preset.type);
+        await this.applyTheme({ ...preset.colors, ...preset.colorOverrides }, preset.tokenColors, preset.name, preset.type);
     }
     static async resetTheme() {
         const target = this.getTargetScope();

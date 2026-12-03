@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ATLAS_PALETTES = void 0;
 exports.ATLAS_PALETTES = [
     {
-        id: 'atlas-reykjavik-aurora', name: 'Reykjavík Aurora', type: 'dark',
+        id: 'atlas-reykjavik-aurora', icon: '🌌', name: 'Reykjavík Aurora', type: 'dark',
         description: 'Icelandic basalt and midnight fjords under ribbons of mint aurora and violet sky.',
         canvas: '#0d191b', chrome: '#091416', panel: '#101f22',
         raised: '#162a2e', popup: '#193038', input: '#13262a', bubble: '#20353b', selection: '#254548',
@@ -16,7 +16,7 @@ exports.ATLAS_PALETTES = [
         },
     },
     {
-        id: 'atlas-petra-afterglow', name: 'Petra Afterglow', type: 'dark',
+        id: 'atlas-petra-afterglow', icon: '🏜️', name: 'Petra Afterglow', type: 'dark',
         description: 'Copper light on the rose-red sandstone of Petra, Jordan, fading into plum canyon shadows.',
         canvas: '#21161c', chrome: '#190f16', panel: '#271a20',
         raised: '#35232a', popup: '#3a272e', input: '#2c1c23', bubble: '#412932', selection: '#51313b',
@@ -29,7 +29,7 @@ exports.ATLAS_PALETTES = [
         },
     },
     {
-        id: 'atlas-kyoto-maple', name: 'Kyoto Maple', type: 'dark',
+        id: 'atlas-kyoto-maple', icon: '🍁', name: 'Kyoto Maple', type: 'dark',
         description: 'Autumn in Kyoto, Japan: vermilion maple leaves and gold ginkgo against cedar-green shade.',
         canvas: '#172019', chrome: '#101810', panel: '#1b251c',
         raised: '#232f22', popup: '#2a3628', input: '#202d20', bubble: '#2f3928', selection: '#3a452c',
@@ -42,7 +42,7 @@ exports.ATLAS_PALETTES = [
         },
     },
     {
-        id: 'atlas-new-orleans-twilight', name: 'New Orleans Twilight', type: 'dark',
+        id: 'atlas-new-orleans-twilight', icon: '🎷', name: 'New Orleans Twilight', type: 'dark',
         description: 'French Quarter ironwork in Louisiana, with gaslamp gold, parade violet, and jade-green trim.',
         canvas: '#201a2b', chrome: '#171323', panel: '#261e32',
         raised: '#2f2540', popup: '#352a47', input: '#2b2238', bubble: '#392f49', selection: '#443553',
@@ -55,7 +55,7 @@ exports.ATLAS_PALETTES = [
         },
     },
     {
-        id: 'atlas-patagonia-blue-hour', name: 'Patagonia Blue Hour', type: 'dark',
+        id: 'atlas-patagonia-blue-hour', icon: '🏔️', name: 'Patagonia Blue Hour', type: 'dark',
         description: 'Glacial blue and cold slate at nightfall in the southern Andes of Argentina and Chile.',
         canvas: '#121b2a', chrome: '#0b1321', panel: '#172133',
         raised: '#1f2d44', popup: '#23334b', input: '#1b2a40', bubble: '#293952', selection: '#2e4360',
@@ -68,7 +68,7 @@ exports.ATLAS_PALETTES = [
         },
     },
     {
-        id: 'atlas-amalfi-coast', name: 'Amalfi Coast', type: 'light',
+        id: 'atlas-amalfi-coast', icon: '🍋', name: 'Amalfi Coast', type: 'light',
         description: 'Italy’s Amalfi Coast in daylight: whitewashed walls, Mediterranean blue, and lemon-gold detail.',
         canvas: '#fffcf1', chrome: '#e8edf1', panel: '#faf6e7',
         raised: '#eeeedb', popup: '#f1f3e7', input: '#fffdf4', bubble: '#e5edf1', selection: '#c9dfe9',
@@ -81,7 +81,7 @@ exports.ATLAS_PALETTES = [
         },
     },
     {
-        id: 'atlas-chefchaouen-blue', name: 'Chefchaouen Blue', type: 'light',
+        id: 'atlas-chefchaouen-blue', icon: '🟦', name: 'Chefchaouen Blue', type: 'light',
         description: 'Cobalt-painted lanes, indigo doorways, and warm terracotta from Morocco’s blue city.',
         canvas: '#f3f7ff', chrome: '#dee7fc', panel: '#edf3ff',
         raised: '#e2eaff', popup: '#eaf0ff', input: '#f8faff', bubble: '#dce6fd', selection: '#c9d8fa',
@@ -94,7 +94,7 @@ exports.ATLAS_PALETTES = [
         },
     },
     {
-        id: 'atlas-jaipur-sandstone', name: 'Jaipur Sandstone', type: 'light',
+        id: 'atlas-jaipur-sandstone', icon: '🪷', name: 'Jaipur Sandstone', type: 'light',
         description: 'Rose sandstone, shaded courtyards, and marigold accents inspired by Jaipur, India.',
         canvas: '#fff5ed', chrome: '#f2dfd5', panel: '#faece3',
         raised: '#f3e3da', popup: '#fcf0e7', input: '#fff8f2', bubble: '#f2ded9', selection: '#eccfc4',
@@ -107,7 +107,7 @@ exports.ATLAS_PALETTES = [
         },
     },
     {
-        id: 'atlas-salar-de-uyuni', name: 'Salar de Uyuni', type: 'light',
+        id: 'atlas-salar-de-uyuni', icon: '🪞', name: 'Salar de Uyuni', type: 'light',
         description: 'Bolivia’s salt flats turned mirror: chalk-white salt, lilac reflections, and a distant blue horizon.',
         canvas: '#faf9ff', chrome: '#e9e4f3', panel: '#f4f1fa',
         raised: '#ece8f6', popup: '#f2eefb', input: '#fdfbff', bubble: '#e9e2f4', selection: '#dad0ed',
@@ -120,7 +120,7 @@ exports.ATLAS_PALETTES = [
         },
     },
     {
-        id: 'atlas-great-barrier-reef', name: 'Great Barrier Reef', type: 'light',
+        id: 'atlas-great-barrier-reef', icon: '🪸', name: 'Great Barrier Reef', type: 'light',
         description: 'Queensland’s shallow reef waters in sea glass, blue-green, and living coral pink.',
         canvas: '#f2fdf9', chrome: '#d9ede7', panel: '#e9f7f3',
         raised: '#e0f1ed', popup: '#eaf9f4', input: '#f8fffc', bubble: '#d7efe8', selection: '#bee4da',

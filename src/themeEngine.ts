@@ -660,7 +660,7 @@ export class ThemeEngine {
   }
 
   public static async applyPreset(preset: ThemePreset): Promise<void> {
-    await this.applyTheme(preset.colors, preset.tokenColors, preset.name, preset.type);
+    await this.applyTheme({ ...preset.colors, ...preset.colorOverrides }, preset.tokenColors, preset.name, preset.type);
   }
 
   public static async resetTheme(): Promise<void> {

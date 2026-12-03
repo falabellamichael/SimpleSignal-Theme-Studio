@@ -2,7 +2,7 @@
   "name": "simpletheme",
   "displayName": "SimpleTheme",
   "description": "Visual Theme Designer & Customizer for VS Code. Live color pickers, syntax highlights, curated presets, mock preview & instant live apply.",
-  "version": "1.0.25",
+  "version": "1.0.30",
   "publisher": "falabella",
   "license": "MIT",
   "repository": {
@@ -187,7 +187,7 @@
     "vscode:prepublish": "npm run build",
     "build": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "test": "npm run test:simple-mappings",
+    "test": "npm run test:simple-mappings && node --test scripts/validate-assistant-presets.cjs",
     "test:simple-mappings": "npm run build && node scripts/validate-simple-mappings.cjs"
   },
   "devDependencies": {

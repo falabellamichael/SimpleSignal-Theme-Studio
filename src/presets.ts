@@ -1,5 +1,6 @@
-import { ThemePreset, UISectionColor, SyntaxScopeItem, TokenRule } from './types';
+import { ThemePreset, UISectionColor, SyntaxScopeItem, StudioPalette, TokenRule } from './types';
 import { ATLAS_PALETTES } from './atlasPalettes';
+import { RETRO_PALETTES } from './retroPalettes';
 
 export function normalizeStatusBarVariants(colors: Record<string, string>): Record<string, string> {
   const normalized = { ...colors };
@@ -404,11 +405,21 @@ const WHITE_TUXEDO_PRESET: ThemePreset = {
   description: 'Pure light navigation and chrome alternate with a pure black editor, terminal, tabs and workspace. Every text surface is explicitly contrast-paired.',
   type: 'light',
   accentColor: '#007acc',
+  // The Signal-C Assistant center follows the dark editor, not the light chrome.
+  colorOverrides: {
+    'assistantView.foreground': '#ffffff',
+    'assistantView.descriptionForeground': '#b3b3b3',
+    'assistantView.linkForeground': '#69bdff',
+    'keybindingLabel.background': '#2b2b2b',
+    'keybindingLabel.foreground': '#ffffff',
+    'keybindingLabel.border': '#595959',
+    'keybindingLabel.bottomBorder': '#595959',
+  },
   colors: {
     'foreground': '#000000',
     'descriptionForeground': '#595959',
     'disabledForeground': '#767676',
-    'icon.foreground': '#000000',
+    'icon.foreground': '#757575',
     'focusBorder': '#007acc',
     'editor.background': '#000000',
     'editor.foreground': '#ffffff',
@@ -460,7 +471,7 @@ const WHITE_TUXEDO_PRESET: ThemePreset = {
     'tab.activeBorderTop': '#ffffff',
     'tab.inactiveBackground': '#262626',
     'tab.inactiveForeground': '#d6d6d6',
-    'tab.hoverBackground': '#3a3a3a',
+    'tab.hoverBackground': '#2b2b2b',
     'breadcrumb.foreground': '#ffffff',
     'terminal.background': '#000000',
     'terminal.foreground': '#ffffff',
@@ -504,12 +515,21 @@ const SKELETON_VALLEY_PRESET: ThemePreset = {
   description: 'A warm off-white variation of White Tuxedo: bone-colored navigation and chrome checkerboard against pure-black editor, terminal, tabs and workspace surfaces.',
   type: 'light',
   accentColor: '#7a4b00',
+  colorOverrides: {
+    'assistantView.foreground': '#f2eee3',
+    'assistantView.descriptionForeground': '#c2b8a7',
+    'assistantView.linkForeground': '#f0bc72',
+    'keybindingLabel.background': '#2a2723',
+    'keybindingLabel.foreground': '#f2eee3',
+    'keybindingLabel.border': '#5f584e',
+    'keybindingLabel.bottomBorder': '#5f584e',
+  },
   colors: {
     ...WHITE_TUXEDO_PRESET.colors,
     'foreground': '#17130f',
     'descriptionForeground': '#5f584e',
     'disabledForeground': '#70685d',
-    'icon.foreground': '#17130f',
+    'icon.foreground': '#7a7060',
     'focusBorder': '#7a4b00',
     'editor.background': '#171512',
     'editorGutter.background': '#f2eee3',
@@ -549,6 +569,7 @@ const SKELETON_VALLEY_PRESET: ThemePreset = {
     'editorGroupHeader.tabsBackground': '#171512',
     'tab.activeBackground': '#171512',
     'tab.activeBorderTop': '#f2eee3',
+    'tab.hoverBackground': '#2a2723',
     'terminal.background': '#171512',
     'input.background': '#faf7f0',
     'input.foreground': '#17130f',
@@ -1391,13 +1412,13 @@ const SATURATED_THEME_PRESETS: ThemePreset[] = [
   }),
 ];
 
-function createAtlasPreset(palette: (typeof ATLAS_PALETTES)[number]): ThemePreset {
-  // Reuse the full workbench mapping, then give Atlas its own restrained chrome
-  // and explicitly chosen token colors instead of the factories' shared hues.
+function createStudioPalettePreset(palette: StudioPalette, workbench: Readonly<Record<string, string>> = {}): ThemePreset {
+  // Reuse the full workbench mapping with each collection's own chrome and syntax.
   const base = { ...palette, ...palette.syntax };
   const preset = palette.type === 'light' ? createPastelPreset(base) : createDarkPreset(base);
   return {
     ...preset,
+    icon: palette.icon,
     colors: {
       ...preset.colors,
       'icon.foreground': palette.muted,
@@ -1406,6 +1427,7 @@ function createAtlasPreset(palette: (typeof ATLAS_PALETTES)[number]): ThemePrese
       'statusBar.noFolderBackground': palette.chrome,
       'statusBar.noFolderForeground': palette.accent,
       'textPreformat.foreground': palette.syntax.properties,
+      ...workbench,
     },
     tokenColors: preset.tokenColors.map((rule, index) => {
       const role = SYNTAX_SCOPE_DEFINITIONS[index].id as keyof typeof palette.syntax;
@@ -1417,7 +1439,8 @@ function createAtlasPreset(palette: (typeof ATLAS_PALETTES)[number]): ThemePrese
 const RAW_THEME_PRESETS: ThemePreset[] = [
   WHITE_TUXEDO_PRESET,
   SKELETON_VALLEY_PRESET,
-  ...ATLAS_PALETTES.map(createAtlasPreset),
+  ...RETRO_PALETTES.map((palette) => createStudioPalettePreset(palette, palette.workbench)),
+  ...ATLAS_PALETTES.map((palette) => createStudioPalettePreset(palette)),
   ...PASTEL_THEME_PRESETS,
   ...COFFEE_THEME_PRESETS,
   ...SATURATED_THEME_PRESETS,
@@ -3080,7 +3103,7 @@ const RAW_THEME_PRESETS: ThemePreset[] = [
       "foreground": "#faf5ea",
       "descriptionForeground": "#a39889",
       "disabledForeground": "#7c7062",
-      "icon.foreground": "#ebe1ce",
+      "icon.foreground": "#7a705e",
       "editor.background": "#181614",
       "editor.foreground": "#ffffff",
       "editorLineNumber.foreground": "#7c7062",
@@ -3698,7 +3721,7 @@ const RAW_THEME_PRESETS: ThemePreset[] = [
       "foreground": "#ffffff",
       "descriptionForeground": "#a3a3a3",
       "disabledForeground": "#737373",
-      "icon.foreground": "#ffffff",
+      "icon.foreground": "#757575",
       "editor.background": "#121212",
       "editor.foreground": "#ffffff",
       "editorLineNumber.foreground": "#737373",
@@ -14977,13 +15000,16 @@ const REPAIR_MUTED_PAIRS: ReadonlyArray<readonly [string, string]> = [
 // status bar, activity bar and title bar paint icons with their own foreground.)
 const REPAIR_ICON_SURFACES: readonly string[] = [
   'sideBar.background',
+  'sideBarSectionHeader.background',
   'editor.background',
   'panel.background',
   'editorWidget.background',
   'editorHoverWidget.background',
   'editorSuggestWidget.background',
   'input.background',
+  'tab.activeBackground',
   'tab.inactiveBackground',
+  'tab.hoverBackground',
   'editorGroupHeader.tabsBackground',
   'chat.requestBackground',
   'textCodeBlock.background',
@@ -15075,7 +15101,6 @@ function repairPresetContrast(
   const addRequirement = (fgKey: string, bgKey: string, min: number) => {
     if (!repaired[fgKey] || !repaired[bgKey]) return;
     if (isCheckerboard) {
-      if (fgKey === 'icon.foreground' && CHECKERBOARD_DARK_SURFACES.has(bgKey)) return;
       if ((fgKey === 'textLink.foreground' || fgKey === 'textLink.activeForeground')
         && (bgKey === 'editor.background' || bgKey === 'textCodeBlock.background')) return;
       // Muted chrome text (descriptions, disabled labels) lives on the light
@@ -15139,6 +15164,10 @@ function minimalLightnessShift(fgHex: string, passes: (candidate: string) => boo
     }
   }
   return null;
+}
+
+export function getPresetLabel({ icon, name }: Pick<ThemePreset, 'icon' | 'name'>): string {
+  return icon ? `${icon} ${name}` : name;
 }
 
 export const THEME_PRESETS: ThemePreset[] = RAW_THEME_PRESETS.map((preset) => {

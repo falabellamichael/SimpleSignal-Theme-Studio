@@ -94,7 +94,7 @@ class SimpleSignalThemeTreeProvider {
         }
         if (element.contextValue === 'category_presets') {
             return presets_1.THEME_PRESETS.map((preset) => {
-                const node = new TreeItemNode(preset.name, vscode.TreeItemCollapsibleState.None, 'preset_item', new vscode.ThemeIcon('symbol-color', new vscode.ThemeColor('charts.blue')), { command: 'simpletheme.applyPresetDirect', title: 'Apply Preset', arguments: [preset] });
+                const node = new TreeItemNode((0, presets_1.getPresetLabel)(preset), vscode.TreeItemCollapsibleState.None, 'preset_item', new vscode.ThemeIcon('symbol-color', new vscode.ThemeColor('charts.blue')), { command: 'simpletheme.applyPresetDirect', title: 'Apply Preset', arguments: [preset] });
                 node.description = preset.type.toUpperCase();
                 node.tooltip = `${preset.description}\nClick to apply to VS Code`;
                 return node;
